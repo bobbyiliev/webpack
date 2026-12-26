@@ -165,6 +165,12 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: collapse_vars/optional_chain_call_argument_side_effect"]
 	],
 	[
+		"webpack keeps a free global read inside an arrow: a getter may observe the arrow as its caller",
+		[
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7"
+		]
+	],
+	[
 		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",
 		[
 			"oxc minifier: peephole/inline.rs:inline_iife_arguments_preserves_side_effects:92ae7a52",
