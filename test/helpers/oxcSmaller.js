@@ -158,12 +158,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
 		[]
 	],
-	[
-		"oxc inlines a function declared in a nested block and simplifies what is left",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unreachable_after_terminating_statement:84da5db4"
-		]
-	],
+
 	[
 		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
 		[]
@@ -208,18 +203,12 @@ const OXC_SMALLER_BY_REASON = [
 		"webpack keeps repeated `x()&&y()` statements apart by `;` where commas gzip smaller (0 B raw, +3 B gzip on its own output before); joining them makes terser's evaluate/issue_2535_2 4 B gzip bigger and costs 8 B gzip over terser's cases and 3 over the fixtures",
 		["terser compress: conditionals/issue_2535_1"]
 	],
-	[
-		"oxc keeps the read of a `var` nothing sets, `use(()=>e)`; webpack prints `use(()=>{})` (+1 B raw, +1 B gzip on its own output before), no fix tried",
-		[]
-	],
+
 	[
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
 		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
 	],
-	[
-		"oxc keeps both `.concat` calls; webpack joins the first into the string (-6 B raw, +1 B gzip on its own output before), no fix tried",
-		[]
-	],
+
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
 		["swc minifier: fixture/projects/backbone/5/input.js"]
